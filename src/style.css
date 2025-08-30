@@ -1,0 +1,309 @@
+@font-face {
+    font-family: "Inter";
+    src: url('./assets/Inter.ttf');
+}
+
+:root {
+    --description-color: #1E1E1E;
+    --category-color: #3F3F3F;
+    --women-primary-color: #720060;
+    --women-background-color: #FDE2FF;
+    --men-primary-color: #002772;
+    --men-background-color: #D6E6FF;
+    --unavailable-background-color: #DCDCDC;
+    --white-color: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+button {
+    transition: opacity;
+    transition-duration: .3s;
+}
+
+button:hover {
+    opacity: 75%;
+}
+
+.base-background {
+    min-width: 100dvw;
+    min-height: 100dvh;
+    background-color: var(--white-color);
+}
+
+.gender-background {
+    height: 65.87dvh;
+    width: 100%;
+    transition: background-color;
+    transition-duration: .7s;
+}
+
+.background-women {
+    background-color: var(--women-background-color);
+}
+
+.background-men {
+    background-color: var(--men-background-color);
+}
+
+.background-unavailable {
+    background-color: var(--unavailable-background-color);
+}
+
+.men-primary-text {
+    color: var(--men-primary-color);
+}
+
+.women-primary-text {
+    color: var(--women-primary-color);
+}
+
+.men-primary-background {
+    background-color: var(--men-primary-color);
+}
+
+.women-primary-background {
+    background-color: var(--women-primary-color);
+}
+
+.bg-pattern {
+    width: 100%;
+    height: 100%;
+    background-image: url("./assets/bg-pattern.svg");
+    background-repeat: repeat;
+}
+
+.product-base-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100dvw;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-container {
+    background-color: var(--white-color);
+    width: 80.78dvw;
+    height: 69.71dvh;
+    box-shadow: 2px 4px 21px rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 50px 56px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 7.38%;
+    position: relative;
+}
+
+.product-image {
+    width: 33.19%;
+    height: auto;
+    max-height: 100%;
+}
+
+.product-information {
+    flex-grow: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+}
+
+.product-information-top {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.product-title {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 100%;
+}
+
+.product-category-rating-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 11px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.product-category {
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--category-color);
+}
+
+.product-rating-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.product-rating-number {
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--category-color);
+}
+
+.product-rating-icon-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    gap: 2px;
+}
+
+.product-rating-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 18px;
+}
+
+.product-rating-icon-women-active {
+    background-color: var(--women-primary-color);
+}
+
+.product-rating-icon-men-active {
+    background-color: var(--men-primary-color);
+}
+
+.product-rating-icon-women-inactive {
+    border: 1px solid var(--women-primary-color);
+}
+
+.product-rating-icon-men-inactive {
+    border: 1px solid var(--men-primary-color);
+}
+
+.product-description {
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--description-color);
+    text-align: justify;
+}
+
+.product-information-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.product-price-women {
+    color: var(--women-primary-color);
+    font-weight: 600;
+    font-size: 28px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.product-price-men {
+    color: var(--men-primary-color);
+    font-weight: 600;
+    font-size: 28px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.product-button-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 19px;
+}
+
+.product-buy-women {
+    background-color: var(--women-primary-color);
+    color: var(--white-color);
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 9px 8px;
+    cursor: pointer;
+}
+
+.product-buy-men {
+    background-color: var(--men-primary-color);
+    color: var(--white-color);
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 9px 8px;
+    cursor: pointer;
+}
+
+.product-next-women {
+    border: 3px solid var(--women-primary-color);
+    color: var(--women-primary-color);
+    background-color: transparent;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 9px 8px;
+    cursor: pointer;
+}
+
+.product-next-men {
+    border: 3px solid var(--men-primary-color);
+    color: var(--men-primary-color);
+    background-color: transparent;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 9px 8px;
+    cursor: pointer;
+}
+
+.product-unavailable-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-unavailable-content {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+}
+
+.product-unavailable-message {
+    font-weight: 400;
+    font-size: 20px;
+    text-align: center;
+}
+
+.product-unavailable-next {
+    border: 3px solid #000;
+    color: #000;
+    background-color: transparent;
+    width: 465px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 9px 8px;
+    cursor: pointer;
+}
