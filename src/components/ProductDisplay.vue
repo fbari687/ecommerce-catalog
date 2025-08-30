@@ -4,57 +4,60 @@
       <div
           :class="{
         'gender-background':true,
-        'background-men': isMen,
-        'background-women': isWomen,
-        'background-unavailable': isUnavailable}">
+        'background-men': isMenCategory,
+        'background-women': isWomenCategory,
+        'background-unavailable': !isProductAvailable}">
         <div class="bg-pattern"></div>
       </div>
     </section>
 
     <section class="product-base-background">
       <div class="product-container">
-        <template v-if="isUnavailable">
-          <div class="product-unavailable-wrapper">
-            <img src="../assets/sad-face.png" alt="sad-face" class="product-unavailable-image">
-            <div class="product-unavailable-content">
-              <p class="product-unavailable-message">This product is unavailable to show</p>
-              <button class="product-unavailable-next">Next Product</button>
-            </div>
-          </div>
-        </template>
+        <div class="loader" v-if="!loaded"></div>
         <template v-else>
-          <img src="../assets/image-men.png" class="product-image" alt="baju">
-          <div class="product-information">
-            <div class="product-information-top">
-              <h1 :class="{'product-title': true, 'men-primary-text': isMen, 'women-primary-text': isWomen}">
-                Mens Casual Slim Fit</h1>
-              <div class="product-category-rating-container">
-                <p class="product-category">men's clothing</p>
-                <div class="product-rating-container">
-                  <p class="product-rating-number">2.9/5</p>
-                  <div class="product-rating-icon-container">
-                    <div :class="{'product-rating-icon': true, 'product-rating-icon-men-active': isMen, 'product-rating-icon-women-active': isWomen}"></div>
-                    <div :class="{'product-rating-icon': true, 'product-rating-icon-men-active': isMen, 'product-rating-icon-women-active': isWomen}"></div>
-                    <div :class="{'product-rating-icon': true, 'product-rating-icon-men-active': isMen, 'product-rating-icon-women-active': isWomen}"></div>
-                    <div :class="{'product-rating-icon': true, 'product-rating-icon-men-inactive': isMen, 'product-rating-icon-women-inactive': isWomen}"></div>
-                    <div :class="{'product-rating-icon': true, 'product-rating-icon-men-inactive': isMen, 'product-rating-icon-women-inactive': isWomen}"></div>
+          <template v-if="!isProductAvailable">
+            <div class="product-unavailable-wrapper">
+              <img src="../assets/sad-face.png" alt="sad-face" class="product-unavailable-image">
+              <div class="product-unavailable-content">
+                <p class="product-unavailable-message">This product is unavailable to show</p>
+                <button @click="nextProduct" class="product-unavailable-next">Next Product</button>
+              </div>
+            </div>
+          </template>
+          <template v-else>
+            <img :src="product.image" class="product-image" :alt="product.title"/>
+            <div class="product-information">
+              <div class="product-information-top">
+                <h1 :class="{'product-title': true, 'men-primary-text': isMenCategory, 'women-primary-text': isWomenCategory}">
+                  {{ product.title }}</h1>
+                <div class="product-category-rating-container">
+                  <p class="product-category">{{ product.category }}</p>
+                  <div class="product-rating-container">
+                    <p class="product-rating-number">{{ product.rating?.rate }}/5</p>
+                    <div class="product-rating-icon-container">
+                      <template v-for="n in 5" :key="n">
+                        <div :class="getRatingIconClass(n, product.rating?.rate, isMenCategory, isWomenCategory)"></div>
+                      </template>
+                    </div>
                   </div>
                 </div>
+                <p class="product-description">
+                  {{ product.description }}
+                </p>
               </div>
-              <p class="product-description">
-                great outerwear jackets for Spring/Autumn/Winter, suitable for many occasions, such as working, hiking, camping, mountain/rock climbing, cycling, traveling or other outdoors. Good gift choice for you or your family member. A warm hearted love to Father, husband or son in this thanksgiving or Christmas Day.
-              </p>
-            </div>
-            <div class="product-information-bottom">
-              <p :class="{'product-price-men': isMen, 'product-price-women': isWomen}">$29.95</p>
-              <div class="product-button-container">
-                <button :class="{'product-buy-men': isMen, 'product-buy-women': isWomen}">Buy now</button>
-                <button :class="{'product-next-men': isMen, 'product-next-women': isWomen}">Next
-                  product
-                </button>
+              <div class="product-information-bottom">
+                <p :class="{'product-price-men': isMenCategory, 'product-price-women': isWomenCategory}">$29.95</p>
+                <div class="product-button-container">
+                  <button :class="{'product-buy-men': isMenCategory, 'product-buy-women': isWomenCategory}">Buy now
+                  </button>
+                  <button @click="nextProduct"
+                          :class="{'product-next-men': isMenCategory, 'product-next-women': isWomenCategory}">Next
+                    product
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          </template>
         </template>
       </div>
     </section>
@@ -67,12 +70,65 @@ export default {
   name: "ProductDisplay",
   data() {
     return {
-      isMen: true,
-      isWomen: false,
-      isUnavailable: false,
+      counter: 1,
+      product: null,
+      loaded: false,
     };
-  }
-}
+  },
+  computed: {
+    isMenCategory() {
+      return this.product?.category === `men's clothing`;
+    },
+    isWomenCategory() {
+      return this.product?.category === `women's clothing`;
+    },
+    isProductAvailable() {
+      return this.isMenCategory || this.isWomenCategory;
+    },
+  },
+  watch: {
+    counter: {
+      immediate: true,
+      async handler(newVal) {
+        this.loaded = false;
+        this.product = null;
+        try {
+          const response = await fetch(`https://fakestoreapi.com/products/${newVal}`);
+          if (!response.ok) {
+            console.error("Failed to fetch product");
+            this.product = {};
+          } else {
+            this.product = await response.json();
+          }
+        } catch (error) {
+          console.error("Error fetching product:", error);
+          this.product = {};
+        } finally {
+          this.loaded = true;
+        }
+      }
+    }
+  },
+  methods: {
+    nextProduct() {
+      if (this.counter !== 20) {
+        this.counter++;
+      } else {
+        this.counter = 1;
+      }
+    },
+    getRatingIconClass(n, rate, isMen, isWomen) {
+      const isActive = n <= Math.floor(rate || 0);
+      return {
+        'product-rating-icon': true,
+        'product-rating-icon-men-active': isActive && isMen,
+        'product-rating-icon-men-inactive': !isActive && isMen,
+        'product-rating-icon-women-active': isActive && isWomen,
+        'product-rating-icon-women-inactive': !isActive && isWomen,
+      };
+    },
+  },
+};
 </script>
 
 <style scoped>
